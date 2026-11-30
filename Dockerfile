@@ -4,5 +4,5 @@ FROM nginx:1.31.8 AS opensafely-proxy
 ENV ORGS=opensafely|opensafely-core|opensafely-actions
 ENV BASE_DOMAIN=opensafely.org
 ENV PORT=8080
-COPY nginx.conf /etc/nginx/nginx.conf
-COPY *.conf.template /etc/nginx/templates/
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+COPY nginx/templates/*.conf.template /etc/nginx/templates/
