@@ -21,7 +21,7 @@ def test_robots_txt_is_disallowed():
     assert r.status_code == 200
     assert "User-agent: *" in r.text
     assert "Disallow: /" in r.text
-    assert "text/plain; charset=UTF-8" in header_values(r, "Content-Type")
+    assert r.headers["Content-Type"] == "text/plain"
 
 
 def test_clone_metadata_endpoint():
