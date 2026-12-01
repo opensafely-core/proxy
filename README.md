@@ -43,7 +43,7 @@ in backends to enable major OS upgrades.
 To re-enable:
 
 1. Rename `nginx/templates/changelogs.opensafely.org.conf.template.disabled` to `nginx/templates/changelogs.opensafely.org.conf.template`
-2. Uncomment any lines with changelogs in tests/ci-tests.sh to reenable tests 
+2. Remove the skip marker in `tests/test_changelogs.py` to reenable tests
 
 
 ## Building docker image
@@ -75,9 +75,13 @@ To run basic tests, defaulting to using `BASE_DOMAIN=opensafely.org`
 
     just test
 
-This will build and run the image and run ./tests/ci-tests.sh, which is basic http
-tests. These tests use the very useful `--connect-to` argument to curl, and as
-such, are written in bash.
+This will build and run the image and run the pytest tests in `tests/`, which are basic
+http tests.  The tests send requests straight to the proxy on 127.0.0.1:8080, setting
+the `Host` header to select the virtual host, so they don't need DNS or TLS.
+
+To run them against an already running proxy:
+
+    uv run pytest tests
 
 You can inspect the nginx logs with:
 

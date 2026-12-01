@@ -1,0 +1,14 @@
+# There is no Python project to build or distrubte, but we require this file because we
+# use Python for testing.
+
+[project]
+name = "opensafely-proxy"
+version = "0.0.0"
+requires-python = ">=3.15"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "requests",
+]
