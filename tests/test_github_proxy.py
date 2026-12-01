@@ -51,7 +51,7 @@ def test_push_metadata_endpoint_is_forbidden():
 
 def test_push_endpoint_is_forbidden():
     r = git_post(
-        client, "/opensafely/documentation/git-receive-pack", "git-recieve-pack"
+        client, "/opensafely/documentation/git-receive-pack", "git-receive-pack"
     )
     assert r.status_code == 403
 
