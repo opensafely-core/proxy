@@ -21,7 +21,7 @@ run domain="opensafely.org": _env
 test domain="opensafely.org": (run domain)
     #!/usr/bin/env bash
     export BASE_DOMAIN="{{ domain }}"
-    ./tests/ci-tests.sh
+    uv run pytest tests
 
 # view proxy logs
 logs:
