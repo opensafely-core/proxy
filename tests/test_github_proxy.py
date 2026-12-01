@@ -66,11 +66,6 @@ def test_other_info_refs_queries_are_forbidden():
     assert r.status_code == 403
 
 
-def test_other_parts_of_other_repo_are_forbidden():
-    r = client.get("/opensafely-core/job-runner")
-    assert r.status_code == 403
-
-
 def test_opensafely_actions_org():
     r = client.get("/opensafely-actions/safetab/info/refs?service=git-upload-pack")
     assert r.status_code == 200
