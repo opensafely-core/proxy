@@ -1,4 +1,4 @@
-from helpers import BASE_DOMAIN, Client, header_values
+from helpers import BASE_DOMAIN, Client
 
 
 client = Client(f"github-proxy.{BASE_DOMAIN}")
@@ -79,7 +79,7 @@ def test_other_orgs_are_forbidden():
         "This proxy only supports fetching commits from specific github organisations."
         in r.text
     )
-    assert "text/plain; charset=UTF-8" in header_values(r, "Content-Type")
+    assert r.headers["Content-Type"] == "text/plain"
 
 
 def test_keys():

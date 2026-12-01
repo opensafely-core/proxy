@@ -1,4 +1,4 @@
-from helpers import BASE_DOMAIN, Client, header_values
+from helpers import BASE_DOMAIN, Client
 
 
 client = Client(f"docker-proxy.{BASE_DOMAIN}")
@@ -34,7 +34,7 @@ def test_other_projects_are_not_found():
         '{ "errors": [{"code": "NAME_UNKNOWN", "message": "only opensafely repositories allowed" }] }'
         in r.text
     )
-    assert "application/json; charset=UTF-8" in header_values(r, "Content-Type")
+    assert r.headers["Content-Type"] == "application/json"
 
 
 def test_anonymous_login_and_pull():
