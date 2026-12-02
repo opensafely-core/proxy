@@ -42,7 +42,7 @@ in backends to enable major OS upgrades.
 
 To re-enable:
 
-1. Rename `nginx/templates/changelogs.opensafely.org.conf.template.disabled` to `nginx/templates/changelogs.opensafely.org.conf.template`
+1. Rename `nginx/templates/changelogs.conf.template.disabled` to `nginx/templates/changelogs.conf.template`
 2. Remove the skip marker in `tests/test_changelogs.py` to reenable tests
 
 
