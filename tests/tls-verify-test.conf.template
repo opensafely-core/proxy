@@ -12,7 +12,7 @@ server {
 
     # valid certificate, should be proxied
     location = /good {
-        set $upstream https://badssl.com/;
+        set $upstream https://tls-v1-2.badssl.com:1012/;
         proxy_pass $upstream;
     }
 
