@@ -7,7 +7,7 @@ _env:
 build: _env
     docker compose build proxy
 
-# kill any runnign services
+# kill any running services
 kill:
     docker compose stop
 
