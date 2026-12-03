@@ -23,7 +23,6 @@ server {
     listen ${PORT};
 
     location = /robots.txt {
-        add_header 'Content-Type' 'text/plain; charset=UTF-8' always;
         return 200 "User-agent: *\nDisallow: /\n";
     }
 
@@ -97,7 +96,10 @@ server {
     location /v2/ {
         limit_except GET { deny all; }
         # 404 any other /v2/<org> paths in a way that the docker client understands
-        add_header 'Content-Type' 'application/json; charset=UTF-8' always;
+        # An empty types map ensures the default_type is used for the response, whatever
+        # the file extension in the request.
+        types { }
+        default_type application/json;
         return 404 '{ "errors": [{"code": "NAME_UNKNOWN", "message": "only opensafely repositories allowed" }] }';
     }
 }
