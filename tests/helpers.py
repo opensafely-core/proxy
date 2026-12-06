@@ -32,11 +32,3 @@ class Client:
     def post(self, path, headers=None):
         headers = {"Host": self.host, **(headers or {})}
         return requests.post(PROXY_URL + path, headers=headers, allow_redirects=False)
-
-
-def header_values(response, name):
-    """Return every value of a response header.
-
-    This is needed because our nginx config can send multiple Content-Type headers.
-    """
-    return response.raw.headers.getlist(name)

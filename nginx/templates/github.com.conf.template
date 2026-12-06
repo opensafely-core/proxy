@@ -9,7 +9,6 @@ server {
     listen ${PORT};
 
     location = /robots.txt {
-        add_header 'Content-Type' 'text/plain; charset=UTF-8' always;
         return 200 "User-agent: *\nDisallow: /\n";
     }
 
@@ -74,7 +73,10 @@ server {
     }
 
     location / {
-        add_header 'Content-Type' 'text/plain; charset=UTF-8' always;
+        # An empty types map ensures the default_type is used for the response, whatever
+        # the file extension in the request.
+        types { }
+        default_type text/plain;
         return 403 'This proxy only supports fetching commits from specific github organisations.';
     }
 }

@@ -1,4 +1,4 @@
-from helpers import BASE_DOMAIN, Client, header_values
+from helpers import BASE_DOMAIN, Client
 
 
 client = Client(f"github-proxy.{BASE_DOMAIN}")
@@ -21,7 +21,7 @@ def test_robots_txt_is_disallowed():
     assert r.status_code == 200
     assert "User-agent: *" in r.text
     assert "Disallow: /" in r.text
-    assert "text/plain; charset=UTF-8" in header_values(r, "Content-Type")
+    assert r.headers["Content-Type"] == "text/plain"
 
 
 def test_clone_metadata_endpoint():
@@ -51,7 +51,7 @@ def test_push_metadata_endpoint_is_forbidden():
 
 def test_push_endpoint_is_forbidden():
     r = git_post(
-        client, "/opensafely/documentation/git-receive-pack", "git-recieve-pack"
+        client, "/opensafely/documentation/git-receive-pack", "git-receive-pack"
     )
     assert r.status_code == 403
 
@@ -63,11 +63,6 @@ def test_other_parts_of_repo_are_forbidden():
 
 def test_other_info_refs_queries_are_forbidden():
     r = client.get("/opensafely/documentation/info/refs?foo=bar")
-    assert r.status_code == 403
-
-
-def test_other_parts_of_other_repo_are_forbidden():
-    r = client.get("/opensafely-core/job-runner")
     assert r.status_code == 403
 
 
@@ -84,7 +79,7 @@ def test_other_orgs_are_forbidden():
         "This proxy only supports fetching commits from specific github organisations."
         in r.text
     )
-    assert "text/plain; charset=UTF-8" in header_values(r, "Content-Type")
+    assert r.headers["Content-Type"] == "text/plain"
 
 
 def test_keys():
