@@ -1,3 +1,4 @@
+# Only used for testing
 services:
   proxy:
     # use host for access to host RESOLVER
@@ -18,6 +19,7 @@ services:
       RESOLVER: ${RESOLVER}
       PORT: ${PORT}
     volumes:
+      - ./tests/generate-tls-test-certs.sh:/docker-entrypoint.d/19-generate-tls-test-certs.sh:ro
       - ./tests/tls-verify-test.conf.template:/etc/nginx/templates/tls-verify-test.conf.template:ro
 
   debug:

@@ -1,39 +1,47 @@
 # Test-only vhost for checking that we verify upstream TLS certificates.
+server {
+    server_name tls-verify-test.invalid;
+    listen ${PORT};
+
+    proxy_ssl_server_name on;
+    proxy_ssl_trusted_certificate /run/proxy-tls-test/trusted-ca.crt;
+
+    location ~ ^/(?<certificate_case>good|self-signed|untrusted-root|expired|wrong-host)$ {
+        proxy_ssl_name $certificate_case.tls-test.invalid;
+        proxy_pass https://unix:/run/proxy-tls-test/upstream.sock;
+    }
+}
+
+# Local upstreams share a Unix socket and select certificates using SNI.
+# The default also serves /wrong-host using a valid certificate for a different name.
+server {
+    listen unix:/run/proxy-tls-test/upstream.sock ssl default_server;
+    server_name good.tls-test.invalid;
+    ssl_certificate /run/proxy-tls-test/good.crt;
+    ssl_certificate_key /run/proxy-tls-test/good.key;
+    return 200 "TLS test upstream\n";
+}
 
 server {
+    listen unix:/run/proxy-tls-test/upstream.sock ssl;
+    server_name self-signed.tls-test.invalid;
+    ssl_certificate /run/proxy-tls-test/self-signed.crt;
+    ssl_certificate_key /run/proxy-tls-test/self-signed.key;
+    return 200 "TLS test upstream\n";
+}
 
-    server_name tls-verify-test.invalid;
-    root /var/www/html;
-    listen ${PORT};
-    resolver ${RESOLVER};
+server {
+    listen unix:/run/proxy-tls-test/upstream.sock ssl;
+    server_name untrusted-root.tls-test.invalid;
+    ssl_certificate /run/proxy-tls-test/untrusted-root.crt;
+    ssl_certificate_key /run/proxy-tls-test/untrusted-root.key;
+    return 200 "TLS test upstream\n";
+}
 
-    # ensure Host header and SNI domain match
-    proxy_ssl_server_name on;
-
-    # valid certificate, should be proxied
-    location = /good {
-        set $upstream https://tls-v1-2.badssl.com:1012/;
-        proxy_pass $upstream;
-    }
-
-    # invalid certificates, should all be rejected with a 502
-    location = /self-signed {
-        set $upstream https://self-signed.badssl.com/;
-        proxy_pass $upstream;
-    }
-
-    location = /untrusted-root {
-        set $upstream https://untrusted-root.badssl.com/;
-        proxy_pass $upstream;
-    }
-
-    location = /expired {
-        set $upstream https://expired.badssl.com/;
-        proxy_pass $upstream;
-    }
-
-    location = /wrong-host {
-        set $upstream https://wrong.host.badssl.com/;
-        proxy_pass $upstream;
-    }
+server {
+    listen unix:/run/proxy-tls-test/upstream.sock ssl;
+    server_name expired.tls-test.invalid;
+    ssl_certificate /run/proxy-tls-test/expired.crt;
+    ssl_certificate_key /run/proxy-tls-test/expired.key;
+    return 200 "TLS test upstream\n";
 }

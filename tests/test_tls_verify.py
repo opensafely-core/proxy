@@ -10,6 +10,7 @@ client = Client("tls-verify-test.invalid")
 def test_good():
     r = client.get("/good")
     assert r.status_code == 200
+    assert r.text == "TLS test upstream\n"
 
 
 def test_self_signed():
