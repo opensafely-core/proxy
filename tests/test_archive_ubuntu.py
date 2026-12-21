@@ -2,15 +2,16 @@ from helpers import BASE_DOMAIN, Client
 
 
 client = Client(f"archive-ubuntu.{BASE_DOMAIN}")
+INRELEASE_PATH = "/ubuntu/dists/noble/InRelease"
 
 
 def test_ubuntu_archive():
-    r = client.get("/ubuntu/", user_agent="curl/opensafely-proxy-tests")
+    r = client.get(INRELEASE_PATH, user_agent="curl/opensafely-proxy-tests")
     assert r.status_code == 200
-    assert "archive.ubuntu.com" in r.text
-    assert "dists/" in r.text
+    assert r.text.startswith("-----BEGIN PGP SIGNED MESSAGE-----")
+    assert "Suite: noble" in r.text.splitlines()
 
 
 def test_other_user_agents_are_forbidden():
-    r = client.get("/ubuntu/", user_agent="Googlebot")
+    r = client.get(INRELEASE_PATH, user_agent="Googlebot")
     assert r.status_code == 403
